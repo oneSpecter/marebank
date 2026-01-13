@@ -1,0 +1,278 @@
+/* -------------------------------------- */
+/*     CONTAINER PRINCIPALE DETTAGLIO     */
+/* -------------------------------------- */
+.carta-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 18px;
+  font-family: "Inter", sans-serif;
+  animation: fadeUp 0.45s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* -------------------------------------- */
+/*              CARTA FINTECH             */
+/* -------------------------------------- */
+.carta-display {
+  width: 400px;
+  height: 220px;
+
+  padding: 30px;
+  margin: 0 auto;
+
+  border-radius: 22px;
+  position: relative;
+
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  animation: fadeUp 0.5s ease;
+
+  transition: 0.3s ease;
+}
+
+.carta-display:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.38);
+}
+
+/* Effetto gloss fintech */
+.carta-display::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 160%;
+  height: 70%;
+  background: rgba(255,255,255,0.18);
+  border-radius: 30px;
+  transform: rotate(-12deg);
+}
+
+/* CHIP */
+.chip {
+  width: 48px;
+  height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(135deg,#ffe29f,#d4a757);
+  position: absolute;
+  top: 22px;
+  left: 25px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* NUMERO CARTA */
+.numero {
+  font-size: 1.55rem;
+  letter-spacing: 3px;
+  font-weight: 700;
+  z-index: 2;
+}
+
+/* TIPO */
+.tipologia {
+  position: absolute;
+  bottom: 22px;
+  left: 25px;
+  font-size: 1.07rem;
+  font-weight: 600;
+}
+
+/* ID CARTA */
+.card-id {
+  position: absolute;
+  bottom: 22px;
+  right: 25px;
+  font-size: 1.07rem;
+  font-weight: 600;
+}
+
+/* -------------------------------------- */
+/*         INFO BOX DETTAGLI SOTTO        */
+/* -------------------------------------- */
+.info {
+  margin-top: 45px;
+  padding: 30px 34px;
+
+  background: white;
+  border-radius: 16px;
+
+  box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+  animation: fadeUp 0.5s ease;
+}
+
+.info h2 {
+  font-size: 1.45rem;
+  margin-bottom: 22px;
+  font-weight: 800;
+  color: #1f1f1f;
+}
+
+/* RIGHE */
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item label {
+  font-weight: 700;
+  color: #333;
+}
+
+.info-item span {
+  color: #444;
+  font-weight: 600;
+}
+
+/* DESCRIZIONE TIPO */
+.descrizione {
+  margin-top: 22px;
+  font-size: 0.98rem;
+  color: #666;
+  line-height: 1.55;
+}
+
+/* -------------------------------------- */
+/*            TRANSAZIONI CARTA           */
+/* -------------------------------------- */
+.transazioni-box {
+  margin-top: 40px;
+  padding: 28px 32px;
+
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+
+  animation: fadeUp 0.55s ease;
+}
+
+.transazioni-box h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* RIGA MOVIMENTO */
+.trans-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 0;
+  border-bottom: 1px solid #efefef;
+}
+
+.trans-row:last-child {
+  border-bottom: none;
+}
+
+/* DATA */
+.trans-date {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* IMPORTO */
+.trans-amount {
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+/* Colori importi */
+.trans-amount.positivo {
+  color: #2ecc71;
+}
+
+.trans-amount.negativo {
+  color: #e74c3c;
+}
+
+/* Hover leggero sulla riga */
+.trans-row:hover .trans-amount {
+  transform: translateX(4px);
+}
+
+/* Bottone espandi */
+.toggle-btn {
+  margin-top: 18px;
+  padding: 11px 18px;
+
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  border: none;
+  border-radius: 10px;
+
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.toggle-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg,#5a0fb4,#1e63d0);
+}
+
+/* -------------------------------------- */
+/*                 GRAFICO                */
+.grafico-box {
+  margin-top: 40px;
+  padding: 28px 32px;
+  background: white;
+  border-radius: 16px;
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+  animation: fadeUp 0.6s ease;
+}
+
+.grafico-box h2 {
+  font-size: 1.35rem;
+  margin-bottom: 20px;
+  font-weight: 800;
+  color: #222;
+}
+
+/* Contenitore scrollabile della lista */
+.trans-list.scrollable {
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* Scrollbar moderna */
+.trans-list.scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.trans-list.scrollable::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+
+.trans-list.scrollable::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  border-radius: 10px;
+}
+
+.trans-list.scrollable::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg,#5a0fb4,#1e63d0);
+}
+

@@ -1,0 +1,59 @@
+<form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+  <h1 class="brand">MareBank</h1>
+
+  <!-- EMAIL -->
+  <label>Email:</label>
+  <input
+    type="text"
+    name="email"
+    [(ngModel)]="email"
+    #emailField="ngModel"
+    required
+    email
+    placeholder="Inserisci email"
+  />
+
+  @if (emailField.invalid && emailField.touched) {
+    <div class="error">
+      @if (emailField.errors?.['required']) {
+        <small>L'email è obbligatoria.</small>
+      }
+      @if (emailField.errors?.['email']) {
+        <small>Formato email non valido.</small>
+      }
+    </div>
+  }
+
+  <!-- PASSWORD -->
+  <label>Password:</label>
+  <input
+    type="password"
+    name="password"
+    [(ngModel)]="password"
+    #passwordField="ngModel"
+    required
+    placeholder="Inserisci password"
+  />
+
+  @if (passwordField.invalid && passwordField.touched) {
+    <div class="error">
+      @if (passwordField.errors?.['required']) {
+        <small>La password è obbligatoria.</small>
+      }
+    </div>
+  }
+
+  <button type="submit">Login</button>
+
+  <a routerLink="/register">
+    Non ci hai ancora dato i soldi?
+  </a>
+</form>
+
+<app-modal-base
+  [(visible)]="dialogVisibile"
+  [header]="dialogTitolo || 'Avviso'"
+  [message]="dialogMessaggio"
+  (confirm)="chiudiDialog()"
+  (closed)="chiudiDialog()">
+</app-modal-base>

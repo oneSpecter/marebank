@@ -1,0 +1,106 @@
+<h2 class="title">Gestione Admin</h2>
+
+<!-- 🔍 FILTRO -->
+<div class="search-container">
+  <input
+    type="text"
+    placeholder="Cerca utente..."
+    [(ngModel)]="filtro"
+    (input)="filtra()"
+    class="search-input" />
+</div>
+
+<!-- 🧑‍💼 LISTA UTENTI SCROLLABILE -->
+<div class="scroll-container">
+  <div class="user-list">
+    @for (u of visibleUtenti; track u.id) {
+      <div class="user-card" [attr.data-avatar]="(
+            (((u.nome || '').slice(0,1)) + ((u.cognome || '').slice(0,1))) || 'U'
+          ).toUpperCase()">
+
+        <div class="user-info">
+          <span class="user-email">{{ u.email }}</span>
+          <span class="user-nome">{{ u.nome }} {{ u.cognome }}</span>
+          <span class="user-dataNascita">{{ u.dataNascita }}</span>
+        </div>
+
+        <div class="user-actions">
+          <button class="btn edit" (click)="apriModale(u)">Modifica</button>
+          <button class="btn delete" (click)="apriConfermaEliminazione(u)">Elimina</button>
+        </div>
+      </div>
+    }
+
+    @if (utentiFiltrati.length === 0) {
+      <p class="no-results">Nessun utente trovato.</p>
+    }
+  </div>
+</div>
+
+<!-- 🔢 PAGINAZIONE -->
+<div class="pager">
+  <div class="left">
+    <label>
+      Mostra
+      <select [ngModel]="pageSize" (ngModelChange)="onChangePageSize($event)">
+        <option [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
+        <option [ngValue]="50">50</option>
+      </select>
+      per pagina
+    </label>
+  </div>
+
+  <div class="right">
+    <button class="btn ghost" (click)="prevPage()" [disabled]="page===1">«</button>
+    <span class="page-label">Pagina {{ page }} / {{ totalPages }}</span>
+    <button class="btn ghost" (click)="nextPage()" [disabled]="page===totalPages">»</button>
+  </div>
+</div>
+
+<!-- 🔢 CONTATORE TOTALE -->
+<div class="bottom-div">
+  <p class="num-utenti">Numero di utenti: {{ utentiFiltrati.length }}</p>
+</div>
+
+<app-modal-base
+  [(visible)]="showModal"
+  header="Modifica utente"
+  type="confirm"
+  width="32rem"
+  confirmLabel="Salva"
+  cancelLabel="Annulla"
+  (confirm)="salva()"
+  (cancel)="chiudiModale()">
+
+  <div class="form-row">
+    <label>Email</label>
+    <input type="email" name="email" [(ngModel)]="email" />
+  </div>
+
+  <div class="form-row">
+    <label>Nome</label>
+    <input type="text" name="nome" [(ngModel)]="nome" />
+  </div>
+
+  <div class="form-row">
+    <label>Cognome</label>
+    <input type="text" name="cognome" [(ngModel)]="cognome" />
+  </div>
+
+  <div class="form-row">
+    <label>Data di nascita</label>
+    <input type="date" name="dataNascita" [(ngModel)]="dataNascita" />
+  </div>
+</app-modal-base>
+
+<app-modal-base
+  [(visible)]="confermaEliminazioneVisibile"
+  header="Conferma eliminazione"
+  [message]="'Vuoi davvero eliminare ' + (utenteDaEliminare?.nome || '') + ' ' + (utenteDaEliminare?.cognome || '') + '?'"
+  type="confirm"
+  width="26rem"
+  (confirm)="confermaEliminaUtente()"
+  (cancel)="utenteDaEliminare = null">
+</app-modal-base>

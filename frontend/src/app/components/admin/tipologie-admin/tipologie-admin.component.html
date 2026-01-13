@@ -1,0 +1,98 @@
+<h2 class="title">Gestione Tipologie Carte</h2>
+
+<div class="top-actions">
+  <button class="btn primary" (click)="openCreate()">+ Nuova Tipologia</button>
+</div>
+
+<!-- LISTA -->
+<div class="scroll-container">
+  <div class="tipo-list">
+
+    @for (t of tipologieVisibili; track t.id) {
+
+    <div class="tipo-card">
+      <div class="header">
+        <h3 class="nome">{{ t.nome }}</h3>
+        <span class="badge"><b>Plafond:</b> {{ t.plafond | currency:'EUR' }}</span>
+      </div>
+
+      <p class="desc">{{ t.descrizione }}</p>
+
+      <div class="details">
+        <div><b>Validità:</b> {{ t.dataInizio }} → {{ t.dataFine || '∞' }}</div>
+        <div><b>Soglia comm.:</b> {{ t.sogliaCommissione }} €</div>
+      </div>
+
+      <div class="commissione-row">
+        <div>
+          @switch (t.commissionePercentuale) {
+          @case (0) {
+          <span class="badge">Senza commissione</span>
+          }
+          @case (t.commissionePercentuale) {
+          <span class="badge">Commissione: {{ t.commissionePercentuale }}%</span>
+          }
+          @default {
+          <span class="badge">Dato non disponibile</span>
+          }
+          }
+        </div>
+
+        <button class="btn ghost" (click)="openEdit(t)">Modifica</button>
+      </div>
+    </div>
+
+    }
+
+    @if (!tipo.length) {
+    <p class="no-results">Nessuna tipologia trovata.</p>
+    }
+
+  </div>
+</div>
+
+<!-- PAGINAZIONE -->
+<div class="pager">
+  <div>
+    Mostra
+    <select [ngModel]="pageSize" (ngModelChange)="onChangePageSize($event)">
+      <option [ngValue]="1">1</option>
+      <option [ngValue]="3">3</option>
+      <option [ngValue]="5">5</option>
+      <option [ngValue]="10">10</option>
+    </select>
+    per pagina
+  </div>
+
+  <div class="right">
+    <button class="btn ghost" (click)="prevPage()" [disabled]="page===1">«</button>
+    <span class="page-label">Pagina {{ page }} / {{ totalPages }}</span>
+    <button class="btn ghost" (click)="nextPage()" [disabled]="page===totalPages">»</button>
+  </div>
+</div>
+
+<app-modal-base [(visible)]="modalOpen" [header]="editing ? 'Modifica Tipologia' : 'Crea Nuova Tipologia'"
+  type="confirm" width="34rem" [confirmLabel]="editing ? 'Salva' : 'Crea'" cancelLabel="Annulla"
+  (confirm)="submitForm()" (cancel)="closeModal()">
+
+  <label>Nome</label>
+  <input class="input" [(ngModel)]="form.nome" name="nome" required />
+
+  <label>Descrizione</label>
+  <textarea class="input" rows="3" [(ngModel)]="form.descrizione" name="desc"></textarea>
+
+  <label>Plafond (€)</label>
+  <input class="input" type="number" [(ngModel)]="form.plafond" name="plafond" required />
+
+  <label>Soglia commissione (€)</label>
+  <input class="input" type="number" [(ngModel)]="form.sogliaCommissione" name="soglia" required />
+
+  <label>Commissione percentuale (%)</label>
+  <input class="input" type="number" [(ngModel)]="form.commissionePercentuale" name="commPerc" required />
+
+  <label>Data inizio</label>
+  <input class="input" type="date" [(ngModel)]="form.dataInizio" name="inizio" required />
+
+  <label>Data fine (opzionale)</label>
+  <input class="input" type="date" [(ngModel)]="form.dataFine" name="fine" />
+</app-modal-base>

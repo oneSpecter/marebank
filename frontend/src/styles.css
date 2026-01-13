@@ -1,0 +1,9 @@
+:root {
+  --app-background: #F4FFFD;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--app-background);
+}

@@ -1,0 +1,54 @@
+<div class="gestione-container">
+
+  <h1 class="title">Gestione carte</h1>
+
+  @if (loading) {
+  <div class="loading">Caricamento...</div>
+  }
+
+  @if (!loading && carte.length === 0) {
+  <div class="no-carte">
+    Nessuna carta presente.
+  </div>
+  }
+
+  @if (carte.length > 0) {
+  <div class="carte-list">
+
+    @for (carta of carte; track carta.id) {
+    <div class="mini-card">
+
+      <div class="card-header">
+        <span class="card-id">#{{ carta.id }}</span>
+        <span class="card-tipologia">{{ carta.tipologia }}</span>
+      </div>
+
+      <div class="card-number">{{ carta.numeroCarta }}</div>
+
+      <div class="card-info">
+        <span>Scadenza: {{ carta.scadenza }}</span>
+        <span>Saldo: {{ carta.saldo | currency:'EUR' }}</span>
+      </div>
+
+      <button class="btn-delete" (click)="openDeleteDialog(carta)">
+        Elimina
+      </button>
+
+    </div>
+    }
+
+  </div>
+  }
+
+  <app-modal-base
+    [(visible)]="showDeleteDialog"
+    header="Conferma eliminazione"
+    [message]="'Vuoi davvero eliminare la carta #' + (cartaSelezionata?.id || '') + '?'"
+    type="confirm"
+    width="25rem"
+    (confirm)="eliminaCarta()"
+    (cancel)="showDeleteDialog = false">
+  </app-modal-base>
+
+
+</div>

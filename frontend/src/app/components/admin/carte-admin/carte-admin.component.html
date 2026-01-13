@@ -1,0 +1,108 @@
+<h2 class="title">Gestione Carte</h2>
+
+<div class="search-container">
+
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Cerca per email utente"
+    [(ngModel)]="filtroIdUtente"
+    (ngModelChange)="onFiltersChange()" />
+
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Cerca per ID carta"
+    [(ngModel)]="filtroIdCarta"
+    (ngModelChange)="onFiltersChange()" />
+
+  <!-- Select Tipologia -->
+  <select
+    class="search-input"
+    [(ngModel)]="filtroTipo"
+    (ngModelChange)="onFiltersChange()">
+      <option value="">Tutte le tipologie</option>
+      @for (t of tipologie; track t) {
+        <option [value]="t">{{ t }}</option>
+      }
+  </select>
+
+  <!-- Scadenza -->
+  <input
+    class="search-input"
+    type="date"
+    [(ngModel)]="filtroScadenza"
+    (ngModelChange)="onFiltersChange()" />
+
+  <button class="btn ghost" type="button" (click)="resetFiltri()">
+    Reset filtri
+  </button>
+</div>
+
+<!-- LISTA CARTE -->
+<div class="scroll-container">
+  <div class="cards-list">
+
+    @for (c of carteVisibili; track c.id) {
+      <div class="card">
+
+        <!-- Top row -->
+        <div class="row-top">
+          <div class="left">
+            <div class="tipo-badge">{{ c.nometipologia }}</div>
+            <div class="numero">{{ c.numeroCarta }}</div>
+          </div>
+          <div class="right">
+            <span class="id-label">ID: {{ c.id }}</span>
+          </div>
+        </div>
+
+        <!-- Mid row -->
+        <div class="row-mid">
+          <div><b>Email:</b> {{ c.emailUtente }}</div>
+        </div>
+
+        <!-- Bottom row -->
+        <div class="row-bot">
+          <div><b>Scadenza:</b> {{ c.scadenza | date:'yyyy-MM-dd' }}</div>
+          <div><b>Saldo:</b> {{ c.saldo | currency:'EUR' }}</div>
+        </div>
+
+      </div>
+    }
+
+    @if (!carteFiltrate.length) {
+      <p class="no-results">Nessuna carta trovata.</p>
+    }
+
+  </div>
+</div>
+
+<!-- 🔢 PAGINAZIONE -->
+<div class="pager">
+  <div class="left">
+    <label>
+      Mostra
+      <select [ngModel]="pageSize" (ngModelChange)="onPageSizeChange($event)">
+        <option [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
+        <option [ngValue]="50">50</option>
+      </select>
+      per pagina
+    </label>
+  </div>
+
+  <div class="right">
+    <button class="btn ghost" (click)="prevPage()" [disabled]="page===1">«</button>
+    <span class="page-label">Pagina {{ page }} / {{ totalPages }}</span>
+    <button class="btn ghost" (click)="nextPage()" [disabled]="page===totalPages">»</button>
+  </div>
+</div>
+
+<!-- Contatore -->
+<div class="bottom-div">
+  <p class="num-utenti">
+    Totale carte: {{ carteFiltrate.length }}
+  </p>
+</div>

@@ -1,0 +1,148 @@
+/* ========================== */
+/*     CONTAINER PRINCIPALE   */
+/* ========================== */
+.info-container {
+  max-width: 950px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: "Inter", sans-serif;
+}
+
+h1 {
+  font-size: 1.9rem;
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 700;
+
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========================== */
+/*     LISTA TIPOLOGIE        */
+/* ========================== */
+.tipologie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+/* CARD FINTECH */
+.tipologia-card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+
+  border: 2px solid transparent;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+
+  transition: 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Effetto glow hover */
+.tipologia-card:hover {
+  transform: translateY(-4px);
+  border-color: #2575fc;
+  box-shadow: 0 8px 26px rgba(37,117,252,0.25);
+}
+
+/* CARD SELEZIONATA */
+.tipologia-card.selected {
+  border-color: #6a11cb !important;
+  box-shadow: 0 8px 26px rgba(106,17,203,0.35);
+  transform: translateY(-4px);
+}
+
+/* Titolo card */
+.tipologia-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: #003a99;
+  font-weight: 700;
+}
+
+/* Descrizione */
+.tipologia-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.45;
+}
+
+/* ========================== */
+/*    BOX DETTAGLI SELEZIONE  */
+/* ========================== */
+.info-box {
+  margin-top: 45px;
+  padding: 28px 32px;
+
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.10);
+
+  animation: fadeUp 0.35s ease;
+}
+
+/* Titolo box */
+.info-box h2 {
+  font-size: 1.45rem;
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: #222;
+}
+
+.info-box h2 span {
+  color: #2575fc;
+  font-weight: 800;
+}
+
+/* DETTAGLI */
+.details {
+  margin-top: 10px;
+}
+
+/* Riga */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+
+  border-bottom: 1px solid #eee;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+/* Etichette */
+.detail-row label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+/* Valori */
+.detail-row span {
+  font-weight: 500;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+/* Descrizione dettagliata */
+.descrizione {
+  margin-top: 22px;
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.55;
+}
+
+/* ========================== */
+/*          ANIMAZIONI        */
+/* ========================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

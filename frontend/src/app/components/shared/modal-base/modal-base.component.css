@@ -1,0 +1,106 @@
+.dialog-footer {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+.dialog-footer {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+:host {
+  --modal-bg: #ffffff;
+  --modal-shadow: 0 14px 40px rgba(12, 35, 162, 0.25);
+  --modal-header-color: #222;
+  --modal-mask: rgba(255, 255, 255, 0.42);
+  --modal-danger: #e74c3c;
+  --modal-danger-hover: #c0392b;
+  --modal-success: #2ecc71;
+  --modal-success-hover: #27b866;
+}
+
+:host ::ng-deep .p-dialog-mask {
+  backdrop-filter: blur(10px) !important;
+  background: var(--modal-mask) !important;
+  animation: fadeIn 0.25s ease !important;
+}
+
+:host ::ng-deep .p-dialog {
+  border-radius: 20px !important;
+  padding: 0 !important;
+  animation: slideUp 0.28s ease !important;
+  box-shadow: var(--modal-shadow) !important;
+  background: var(--modal-bg) !important;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-content {
+  padding: 32px 36px !important;
+  text-align: center !important;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-header {
+  justify-content: center !important;
+  border-bottom: none !important;
+  padding-top: 26px !important;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-title {
+  font-weight: 800 !important;
+  font-size: 1.4rem !important;
+  color: var(--modal-header-color) !important;
+}
+
+:host ::ng-deep .dialog-footer .p-button {
+  flex: 1;
+  padding: 12px !important;
+  border-radius: 10px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  border: none !important;
+  transition: 0.25s ease !important;
+}
+
+:host ::ng-deep .p-button-secondary {
+  background: var(--modal-danger) !important;
+  color: white !important;
+  box-shadow: 0 4px 14px rgba(231, 76, 60, 0.35) !important;
+}
+
+:host ::ng-deep .p-button-secondary:hover {
+  background: var(--modal-danger-hover) !important;
+  transform: translateY(-3px);
+}
+
+:host ::ng-deep .p-button-danger {
+  background: var(--modal-success) !important;
+  color: white !important;
+  box-shadow: 0 4px 14px rgba(46, 204, 113, 0.35) !important;
+}
+
+:host ::ng-deep .p-button-danger:hover {
+  background: var(--modal-success-hover) !important;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 480px) {
+  :host ::ng-deep .p-dialog {
+    width: 90vw !important;
+  }
+
+  :host ::ng-deep .p-dialog .p-dialog-content {
+    padding: 24px 20px !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

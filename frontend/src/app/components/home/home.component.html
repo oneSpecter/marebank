@@ -1,0 +1,76 @@
+<div class="home-top">
+  @if (home) {
+  <h1 class="welcome">
+    Benvenuto in MareBank
+  </h1>
+
+  <h2 class="username">
+    Ciao, {{ currentUser?.nome }}.
+  </h2>
+  }
+</div>
+
+@if (home) {
+<div class="dashboard">
+
+  <!-- CARD + SHOP BTN -->
+  <div class="user-card-wrapper">
+    <!-- CARD UTENTE -->
+    <div class="user-card">
+      <h3>{{ home.nome }} {{ home.cognome }}</h3>
+
+      <div class="saldo-box">
+        <label>Saldo Totale</label>
+        <span class="saldo">{{ home.saldoTot | currency:'EUR' }}</span>
+      </div>
+    </div>
+    <button class="btn shop slide-shop" routerLink="/shop">
+      🛒 Vai allo Shop
+    </button>
+  </div>
+
+  <!-- CARTE -->
+  <div class="carte-section">
+
+    @if (home.carte.length == 0) {
+    <h2 class="carte-title" routerLink="/crea-carta">Clicca qui per richiedere una carta</h2>
+    }
+
+    @if (home.carte.length > 1) {
+    <h3 class="carte-title">Le tue {{ home.carte.length }} carte: </h3>
+    }
+
+    <div class="cards-list">
+
+      @for (carta of home.carte; track carta.id) {
+      <div class="card-item" (click)="goToCarta(carta.id)">
+
+        <div class="card-header">
+          <span class="card-tipo">{{ carta.tipologia }}</span>
+          <span class="card-id">#{{ carta.id }}</span>
+        </div>
+
+        <div class="card-number">{{ carta.numeroCarta }}</div>
+        <div class="card-scadenza">Scadenza: {{ carta.scadenza }}</div>
+        <div class="card-saldo">
+          Saldo:
+          <span [class.saldo-positivo]="carta.saldo > 0" [class.saldo-negativo]="carta.saldo < 0">
+            {{ carta.saldo | currency:'EUR' }}
+          </span>
+        </div>
+      </div>
+      }
+
+    </div>
+  </div>
+
+</div>
+}
+
+<app-modal-base
+  [(visible)]="dialogVisibile"
+  [header]="dialogTitolo || 'Avviso'"
+  [message]="dialogMessaggio"
+  (confirm)="chiudiDialog()"
+  (closed)="chiudiDialog()">
+</app-modal-base>

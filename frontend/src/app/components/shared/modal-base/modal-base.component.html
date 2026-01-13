@@ -1,0 +1,17 @@
+<p-dialog [(visible)]="visible" [modal]="true" [closable]="false" [draggable]="false" [resizable]="false"
+  [dismissableMask]="type === 'info'" [style]="{ width: width }" [header]="header" (onHide)="onHide()">
+
+  @if (message) {
+  <p>{{ message }}</p>
+  } @else {
+  <ng-content></ng-content>
+  }
+
+  <div class="dialog-footer">
+    <button *ngIf="type === 'confirm'" pButton [label]="cancelLabel" class="p-button-secondary"
+      (click)="onCancel()"></button>
+
+    <button pButton [label]="type === 'confirm' ? confirmLabel : closeLabel"
+      [class]="type === 'confirm' ? 'p-button-danger' : 'p-button-primary'" (click)="onConfirm()"></button>
+  </div>
+</p-dialog>

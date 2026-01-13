@@ -1,0 +1,51 @@
+<div class="info-container">
+
+  <h1>Seleziona una tipologia di carta</h1>
+
+  <!-- LISTA TIPOLOGIE -->
+  <div class="tipologie-list">
+    <div
+      class="tipologia-card"
+      *ngFor="let t of tipologie"
+      (click)="tipologiaSelezionata = t.nome"
+      [class.selected]="tipologiaSelezionata === t.nome"
+    >
+      <h2>{{ t.nome }}</h2>
+      <p>{{ t.descrizione | slice:0:100 }}...</p>
+    </div>
+  </div>
+
+  <!-- INFO TIPOLOGIA SELEZIONATA -->
+  <div class="info-box" *ngIf="tipologiaSelezionata">
+
+    <h2>Dettagli della tipologia: <span>{{ tipologiaSelezionata }}</span></h2>
+
+    <div *ngFor="let t of tipologie" class="details"
+         [hidden]="t.nome !== tipologiaSelezionata">
+
+      <div class="detail-row">
+        <label>Nome</label>
+        <span>{{ t.nome }}</span>
+      </div>
+
+      <div class="detail-row">
+        <label>Plafond</label>
+        <span>{{ t.plafond | currency:'EUR' }}</span>
+      </div>
+
+      <div class="detail-row">
+        <label>Commissione</label>
+        <span>{{ t.commissionePercentuale }}% dopo {{ t.sogliaCommissione | currency:'EUR' }}</span>
+      </div>
+
+      <div class="detail-row">
+        <label>Validità</label>
+        <span>{{ t.dataInizio }} → {{ t.dataFine }}</span>
+      </div>
+
+      <p class="descrizione">{{ t.descrizione }}</p>
+
+    </div>
+  </div>
+
+</div>

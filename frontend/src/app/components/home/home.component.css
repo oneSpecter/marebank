@@ -1,0 +1,283 @@
+/* ----------------------------- */
+/*   HEADER SINISTRA (BENVENUTO) */
+/* ----------------------------- */
+.home-top {
+  margin: 40px 50px;
+  font-family: 'Inter', sans-serif;
+}
+
+.welcome {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1f6bff;
+  margin: 0;
+}
+
+.username {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #555;
+  margin-top: 8px;
+}
+
+/* ----------------------------- */
+/*          DASHBOARD            */
+/* ----------------------------- */
+.dashboard {
+  margin: 40px auto;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ----------------------------- */
+/*       CARD UTENTE (TOP)       */
+/* ----------------------------- */
+.user-card {
+  background: #ffffff;
+  padding: 26px 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+}
+
+.user-card h3 {
+  font-size: 1.45rem;
+  color: #222;
+  margin: 0;
+}
+
+.saldo-box {
+  margin-top: 22px;
+}
+
+.saldo-box label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.saldo {
+  margin-top: 4px;
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #007bff;
+}
+
+/* ----------------------------- */
+/*            SEZIONE CARTE      */
+/* ----------------------------- */
+.carte-section {
+  margin-top: -75px;
+  width: 100%;
+}
+
+.carte-title {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #222;
+}
+
+/* ----------------------------- */
+/*          LISTA CARTE          */
+/* ----------------------------- */
+.cards-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* ----------------------------- */
+/*        SINGOLA CARTA          */
+/* ----------------------------- */
+/* ------------------------------ */
+/*     CARD STILE FINTECH HOME    */
+/* ------------------------------ */
+
+.card-item {
+  width: 290px;
+  padding: 22px;
+
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+
+  border-radius: 22px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover premium identico alla mini-card */
+.card-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(0,0,0,0.28);
+}
+
+/* Effetto gloss fintech */
+.card-item::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 160%;
+  height: 60%;
+  background: rgba(255,255,255,0.15);
+  transform: rotate(-12deg);
+  border-radius: 20px;
+}
+
+/* HEADER: Tipologia + ID */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-id {
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.22);
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.card-tipo {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Numero carta */
+.card-number {
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* Scadenza e Saldo */
+.card-scadenza,
+.card-saldo {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* Saldo positivo = verde */
+.saldo-positivo {
+  color: #2ecc71 !important;
+  font-weight: 700;
+}
+
+/* Saldo negativo = rosso */
+.saldo-negativo {
+  color: #e74c3c !important;
+  font-weight: 700;
+}
+
+
+/* HEADER CARTA (Tipologia + ID) */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-tipo {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card-id {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  font-weight: 600;
+  background: rgba(255,255,255,0.20);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.card-number {
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.card-scadenza,
+.card-saldo {
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+/* ----------------------------- */
+/*        BOTTONI ADMIN          */
+/* ----------------------------- */
+.home-actions {
+  margin: 40px 50px;
+}
+
+/* ----------------------------- */
+/*       BOTTONE SHOP            */
+/* ----------------------------- */
+
+.btn {
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: 0.18s ease;
+}
+
+.user-card-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+  width: 380px;
+  margin-bottom: 40px; /* per far spazio al bottone animato */
+}
+
+.slide-shop {
+  background: linear-gradient(145deg, #6a11cb, #2575fc);
+  color: white;
+  opacity: 0;
+  transform: translateY(-15px);
+  pointer-events: none;
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+  z-index: 1;
+}
+
+/* QUANDO PASSI SULLA CARD → appare dopo 0.5s */
+.user-card-wrapper:hover .slide-shop {
+  opacity: 1;
+  transform: translateY(10px);
+  pointer-events: auto;
+  transition-delay: 0.7s;   /* 👈 ritardo PRIMA che inizi l’animazione */
+}
+

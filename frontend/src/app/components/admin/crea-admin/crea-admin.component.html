@@ -1,0 +1,78 @@
+<form #registerForm="ngForm" (ngSubmit)="onRegister(registerForm)">
+  <h1>Crea Admin</h1>
+
+  <!-- NOME -->
+  <label for="nome">Nome:</label>
+  <input type="text" id="nome" name="nome" [(ngModel)]="nome" #nomeCtrl="ngModel" required maxlength="15"
+    placeholder="Inserisci il nome">
+
+  @if (nomeCtrl.invalid && nomeCtrl.touched) {
+  <div class="error">Il nome è obbligatorio.</div>
+  }
+  @if (nomeCtrl.errors?.['maxlength']) {
+  <div>Il nome può contenere massimo 15 caratteri.</div>
+  }
+
+  <!-- COGNOME -->
+  <label for="cognome">Cognome:</label>
+  <input type="text" id="cognome" name="cognome" [(ngModel)]="cognome" #cognomeCtrl="ngModel" required maxlength="22"
+    placeholder="Inserisci il cognome">
+
+  @if (cognomeCtrl.invalid && cognomeCtrl.touched) {
+  <div class="error">Il cognome è obbligatorio.</div>
+  }
+  @if (cognomeCtrl.errors?.['maxlength']) {
+  <div>Il cognome può contenere massimo 22 caratteri.</div>
+  }
+
+  <!-- EMAIL -->
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email" [(ngModel)]="email" #emailCtrl="ngModel" required email
+    placeholder="Inserisci l'email">
+
+  @if (emailCtrl.invalid && emailCtrl.touched) {
+  <div class="error">
+    @if (emailCtrl.errors?.['required']) {
+    <div>L'email è obbligatoria.</div>
+    }
+    @if (emailCtrl.errors?.['email']) {
+    <div>Inserisci un'email valida.</div>
+    }
+  </div>
+  }
+
+  <!-- DATA DI NASCITA -->
+  <label for="dataNascita">Data di Nascita:</label>
+  <input type="date" id="dataNascita" name="dataNascita" [(ngModel)]="dataNascita" #dataCtrl="ngModel" required>
+
+  @if (dataCtrl.invalid && dataCtrl.touched) {
+  <div class="error">La data di nascita è obbligatoria.</div>
+  }
+
+  <!-- PASSWORD -->
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password" [(ngModel)]="password" #passwordCtrl="ngModel" required
+    minlength="6" placeholder="Inserisci una password">
+
+  @if (passwordCtrl.invalid && passwordCtrl.touched) {
+  <div class="error">
+    @if (passwordCtrl.errors?.['required']) {
+    <div>La password è obbligatoria.</div>
+    }
+    @if (passwordCtrl.errors?.['minlength']) {
+    <div>Minimo 6 caratteri.</div>
+    }
+  </div>
+  }
+
+  <!-- BOTTONE -->
+  <button type="submit">Entra nella setta</button>
+</form>
+
+<app-modal-base
+  [(visible)]="dialogVisibile"
+  [header]="dialogTitolo || 'Avviso'"
+  [message]="dialogMessaggio"
+  (confirm)="chiudiDialog()"
+  (closed)="chiudiDialog()">
+</app-modal-base>

@@ -1,0 +1,250 @@
+/* -------------------------------------- */
+/*          CONTAINER PRINCIPALE          */
+/* -------------------------------------- */
+.mov-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: "Inter", sans-serif;
+  animation: fadeUp 0.45s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* -------------------------------------- */
+/*                 TITOLO                 */
+/* -------------------------------------- */
+.title {
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin-bottom: 35px;
+
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* -------------------------------------- */
+/*           LAYOUT A DUE COLONNE         */
+/* -------------------------------------- */
+.content {
+  display: flex;
+  gap: 35px;
+  align-items: flex-start;
+}
+
+/* -------------------------------------- */
+/*           LISTA MOVIMENTI              */
+/* -------------------------------------- */
+.lista {
+  flex: 1;
+}
+
+.scrollable {
+  max-height: 500px;
+  padding-right: 12px;
+  overflow-y: auto;
+}
+
+/* Scrollbar premium */
+.scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+.scrollable::-webkit-scrollbar-track {
+  background: #eef3ff;
+  border-radius: 10px;
+}
+.scrollable::-webkit-scrollbar-thumb {
+  background: #5a8bff;
+  border-radius: 10px;
+}
+.scrollable::-webkit-scrollbar-thumb:hover {
+  background: #326dff;
+}
+
+/* -------------------------------------- */
+/*             RIGA MOVIMENTO             */
+/* -------------------------------------- */
+.mov-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 120px;
+  align-items: center;
+
+  background: white;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+
+  transition: 0.22s ease;
+  cursor: pointer;
+}
+
+.mov-row:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.14);
+}
+
+/* -------------------------------------- */
+/*                  DATA                   */
+/* -------------------------------------- */
+.mov-date {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #656565;
+}
+
+/* -------------------------------------- */
+/*         INFO (carta + descrizione)      */
+/* -------------------------------------- */
+.mov-info {
+  padding-left: 8px;
+}
+
+.mov-carta {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #003a99;
+}
+
+.mov-desc {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.commissione {
+  font-size: 0.85rem;
+  color: #c0392b;
+}
+
+/* -------------------------------------- */
+/*                 IMPORTO                */
+/* -------------------------------------- */
+/* IMPORTO — layout migliorato */
+.mov-amount {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+
+  min-width: 120px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+/* Icona SVG */
+.mov-amount .icon {
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+/* Segno (+ / -) */
+.mov-amount .segno {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1; /* importantissimo per non farlo "salire" */
+}
+
+/* Numero */
+.mov-amount .valore {
+  line-height: 1;
+}
+
+/* Positivo */
+.mov-amount.positivo {
+  color: #2ecc71;
+}
+
+/* Negativo */
+.mov-amount.negativo {
+  color: #e74c3c;
+}
+
+/* -------------------------------------- */
+/*              BOX DEL GRAFICO           */
+/* -------------------------------------- */
+.grafico-box {
+  width: 360px;
+  background: white;
+  padding: 28px 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+
+  animation: fadeUp 0.6s ease;
+}
+
+.grafico-box h2 {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* -------------------------------------- */
+/*               TOTALI                   */
+/* -------------------------------------- */
+.totali-box {
+  margin-top: 25px;
+  padding: 18px 22px;
+
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+}
+
+.totale {
+  text-align: center;
+}
+
+.totale label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.totale span {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.totale.entrate span {
+  color: #2ecc71;
+}
+
+.totale.uscite span {
+  color: #e74c3c;
+}
+
+/* -------------------------------------- */
+/*               RESPONSIVE                */
+/* -------------------------------------- */
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .grafico-box {
+    width: 100%;
+  }
+
+  .scrollable {
+    max-height: 350px;
+  }
+}

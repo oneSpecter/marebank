@@ -1,0 +1,101 @@
+<div class="crea-container">
+
+  <h1 class="title">Richiedi una nuova carta</h1>
+
+  <!-- LINK A INFO TIPOLOGIE -->
+  <div class="link-info">
+    <a routerLink="/info">Info sulle tipologie</a>
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10
+          10 10-4.48 10-10S17.52 2 12 2zm1
+          15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+    </svg>
+  </div>
+
+  <!-- FORM -->
+  <form (ngSubmit)="apriConferma()" class="crea-form">
+
+    <div class="form-group">
+      <label>Come sarà la tua prossima carta?</label>
+      <select [(ngModel)]="tipologiaSelezionata" name="tipologia" required>
+        <option value="">Seleziona una tipologia</option>
+
+        @for (t of tipologie; track t.nome) {
+        <option [value]="t.nome">
+          {{ t.nome }}
+        </option>
+        }
+      </select>
+    </div>
+
+    <button type="submit" class="btn-crea">
+      Crea Carta
+    </button>
+
+
+  </form>
+
+  <!-- CARTA CREATA -->
+  @if (cartaCreata) {
+  <div class="creata-box">
+    <h2>Carta Creata</h2>
+
+    <div class="carta-display">
+      <div class="chip"></div>
+
+      <div class="numero">{{ cartaCreata.numeroCarta }}</div>
+      <div class="tipologia">{{ cartaCreata.tipologia }}</div>
+      <div class="id-carta">#{{ cartaCreata.id }}</div>
+    </div>
+
+    <div class="info">
+
+      <div class="info-item">
+        <label>Numero Carta</label>
+        <span>{{ cartaCreata.numeroCarta }}</span>
+      </div>
+
+      <div class="info-item">
+        <label>Scadenza</label>
+        <span>{{ cartaCreata.scadenza }}</span>
+      </div>
+
+      <div class="info-item">
+        <label>Saldo</label>
+        <span>{{ cartaCreata.saldo | currency:'EUR' }}</span>
+      </div>
+
+      <div class="info-item">
+        <label>Identificativo</label>
+        <span>#{{ cartaCreata.id }}</span>
+      </div>
+
+    </div>
+
+    <div class="vai-a-carte">
+      <a routerLink="/home">↩ Torna alle carte</a>
+    </div>
+  </div>
+  }
+
+  <app-modal-base
+    [(visible)]="mostraConferma"
+    header="Conferma creazione"
+    [message]="'Vuoi creare la carta di tipo ' + tipologiaSelezionata + '?'"
+    type="confirm"
+    width="25rem"
+    confirmLabel="Conferma"
+    cancelLabel="Annulla"
+    (confirm)="creaCarta()">
+  </app-modal-base>
+
+  <app-modal-base
+    [(visible)]="dialogVisibile"
+    width="25rem"
+    [header]="dialogTitolo || 'Avviso'"
+    [message]="dialogMessaggio"
+    (confirm)="chiudiDialog()"
+    (closed)="chiudiDialog()">
+  </app-modal-base>
+
+</div>

@@ -1,0 +1,137 @@
+<h2 class="title">Gestione Transazioni</h2>
+
+<!-- 🔍 Ricerca (descrizione, email, ID, importo preciso) -->
+<div class="search-container">
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Cerca per descrizione"
+    [(ngModel)]="query"
+    (ngModelChange)="onFiltersChange()" />
+
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Cerca per email utente"
+    [(ngModel)]="emailQuery"
+    (ngModelChange)="onFiltersChange()" />
+
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Cerca per ID transazione"
+    [(ngModel)]="idQuery"
+    (ngModelChange)="onFiltersChange()" />
+
+  <input
+    class="search-input"
+    type="text"
+    inputmode="decimal"
+    placeholder="Importo esatto (es. 100.00)"
+    [(ngModel)]="importoQuery"
+    (ngModelChange)="onFiltersChange()" />
+</div>
+
+<!-- 📅 Filtro date (frontend) -->
+<div class="filter-bar">
+  <div class="date-group">
+    <input
+      type="date"
+      [(ngModel)]="fromDate"
+      class="date-input"
+      (ngModelChange)="onFiltersChange()" />
+
+    <input
+      type="date"
+      [(ngModel)]="toDate"
+      class="date-input"
+      (ngModelChange)="onFiltersChange()" />
+
+    <button class="btn apply" type="button" (click)="onFiltersChange()">
+      Filtra per data
+    </button>
+
+    <button class="btn ghost" type="button" (click)="resetFiltroDate()">
+      Reset
+    </button>
+  </div>
+</div>
+
+<!-- 📄 Lista transazioni -->
+<div class="scroll-container">
+  <div class="trans-list">
+    @for (t of visibleTransazioni; track t.id) {
+      <div class="trans-card">
+        <div class="trans-info">
+          <!-- Importo -->
+          <div class="row-top">
+            <strong class="importo" [class.neg]="t.importo < 0">
+              {{ (t.importo + (t.commissione || 0)) | currency:'EUR' }}
+            </strong>
+          </div>
+
+          <!-- Descrizione -->
+          <div class="row-mid">
+            <span class="desc">{{ t.descrizione || 'Movimento' }}</span>
+          </div>
+
+          <!-- Data, Email, ID -->
+          <div class="row-date">
+            <span class="data">
+              {{ t.dataTransazione | date:'yyyy-MM-dd HH:mm' }}
+            </span>
+            <span class="email">Email: {{ t.emailUtente }}</span>
+            <span class="id">ID: {{ t.id }}</span>
+          </div>
+
+          <!-- Commissione e Netto -->
+          <div class="row-bot">
+            <span class="fees">
+              @if (t.commissione && t.commissione > 0) {
+                <span class="badge fee">
+                  Comm: {{ t.commissione | currency:'EUR' }}
+                </span>
+              }
+              <span class="badge net">
+                Netto: {{ (t.importo - (t.commissione || 0)) | currency:'EUR' }}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (!transazioniFiltrate.length) {
+      <p class="no-results">Nessuna transazione.</p>
+    }
+  </div>
+</div>
+
+<!-- 🔢 Paginazione -->
+<div class="pager">
+  <div class="left">
+    <label>
+      Mostra
+      <select [ngModel]="pageSize" (ngModelChange)="onChangePageSize($event)">
+        <option [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
+        <option [ngValue]="50">50</option>
+      </select>
+      per pagina
+    </label>
+  </div>
+
+  <div class="right">
+    <button class="btn ghost" (click)="prevPage()" [disabled]="page===1">«</button>
+    <span class="page-label">Pagina {{ page }} / {{ totalPages }}</span>
+    <button class="btn ghost" (click)="nextPage()" [disabled]="page===totalPages">»</button>
+  </div>
+</div>
+
+<!-- Contatore -->
+<div class="bottom-div">
+  <p class="num-utenti">
+    Totale transazioni: {{ transazioniFiltrate.length }}
+  </p>
+</div>

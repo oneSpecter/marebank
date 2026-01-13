@@ -1,0 +1,41 @@
+.admin-title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* CARD FINTECH "POPUP" */
+.admin-card {
+  cursor: pointer;
+  padding: 20px;
+  text-align: center;
+  transition: 0.2s ease;
+  border-radius: 12px;
+}
+
+.admin-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.icon-wrapper {
+  font-size: 40px;
+  color: #3f51b5; /* colore professionale */
+  margin-bottom: 10px;
+}
+
+.label {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+

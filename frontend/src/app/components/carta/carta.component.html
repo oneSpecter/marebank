@@ -1,0 +1,110 @@
+<div class="carta-container">
+  @if (carta) {
+
+  <!-- CARTA FINTECH -->
+  <div class="carta-display">
+    <div class="chip"></div>
+
+    <div class="numero">
+      {{ carta.numeroCarta }}
+    </div>
+
+    <div class="tipologia">
+      {{ tipo.nome }}
+    </div>
+
+    <div class="card-id">
+      #{{ carta.id }}
+    </div>
+  </div>
+
+  <!-- INFO SOTTO LA CARTA -->
+  <div class="info">
+    <h2>Dettagli Carta</h2>
+
+    <div class="info-item">
+      <label>Numero Carta</label>
+      <span>{{ carta.numeroCarta }}</span>
+    </div>
+
+    <div class="info-item">
+      <label>Scadenza</label>
+      <span>{{ carta.scadenza }}</span>
+    </div>
+
+    <div class="info-item">
+      <label>Saldo Disponibile</label>
+      <span>{{ carta.saldo | currency:'EUR' }}</span>
+    </div>
+
+    <div class="info-item">
+      <label>Tipo Carta</label>
+      <span>{{ tipo.nome }}</span>
+    </div>
+
+    <div class="info-item">
+      <label>Plafond</label>
+      <span>{{ tipo.plafond | currency:'EUR' }}</span>
+    </div>
+
+    <div class="info-item">
+      <label>Commissione</label>
+      <span>
+        {{ tipo.commissionePercentuale }}% dopo
+        {{ tipo.sogliaCommissione | currency:'EUR' }}
+      </span>
+    </div>
+
+    <p class="descrizione">
+      {{ tipo.descrizione }}
+    </p>
+  </div>
+
+  <!-- TRANSIZIONI CARTA -->
+  @if (trans && trans.length > 0) {
+  <div class="transazioni-box">
+    <h2>Movimenti della carta</h2>
+
+    <div class="trans-list" [class.scrollable]="trans.length > 10">
+
+      @for (t of mostraTutte ? trans : ultime5; track t.id) {
+      <div class="trans-row">
+        <div class="trans-date">
+          {{ t.dataTransazione | date:'yyyy-MM-dd HH:mm'}} - {{t.descrizione}}
+        </div>
+
+        <div class="trans-amount" [class.positivo]="t.importo > 0" [class.negativo]="t.importo < 0">
+          {{ t.importo | currency:'EUR' }}
+        </div>
+      </div>
+      }
+
+    </div>
+
+    @if (trans.length > 5) {
+    <button class="toggle-btn" (click)="mostraTutte = !mostraTutte">
+      {{ mostraTutte ? 'Nascondi' : 'Vedi tutte' }}
+    </button>
+    }
+  </div>
+  }
+
+  <!-- GRAFICO - qui non si riesce a capire perche non si adatta bene
+    p-chart di primeng al div, quindi si tiene l'originale-->
+  @if (trans && trans.length > 0) {
+  <div class="grafico-box">
+    <h2>Entrate / Uscite</h2>
+    <canvas id="grafico"></canvas>
+  </div>
+  }
+
+  }
+</div>
+
+<app-modal-base
+  [(visible)]="dialogVisibile"
+  [header]="dialogTitolo || 'Avviso'"
+  [message]="dialogMessaggio"
+  (confirm)="chiudiDialog()"
+  (closed)="chiudiDialog()">
+</app-modal-base>

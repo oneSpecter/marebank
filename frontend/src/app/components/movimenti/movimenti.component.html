@@ -1,0 +1,74 @@
+<div class="mov-container">
+
+  <h1 class="title">Movimenti complessivi</h1>
+
+  <div class="content">
+
+    <div class="lista scrollable">
+
+      @for (m of movimenti; track m.id) {
+        <div class="mov-row">
+
+          <div class="mov-date">
+            {{ m.dataTransazione | date:'dd/MM/yyyy HH:mm' }}
+          </div>
+
+          <div class="mov-info">
+            <div class="mov-carta">Carta: {{ m.idCartaPagamento }}</div>
+
+            <div class="mov-desc">
+              @if (m.descrizione) {
+                {{ m.descrizione }}
+              } @else {
+                Transazione
+              }
+            </div>
+
+            @if (m.commissione) {
+              <div class="commissione">
+                {{ m.commissione | currency:'EUR' }}
+              </div>
+            }
+          </div>
+
+          <div class="mov-amount"
+               [class.positivo]="m.importo > 0"
+               [class.negativo]="m.importo < 0">
+            {{ m.importo - m.commissione| currency:'EUR' }}
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+    <!-- GRAFICO + TOTALI (colonna destra) -->
+    <div class="grafico-box">
+      <h2>Entrate vs Uscite</h2>
+
+      <p-chart
+        type="doughnut"
+        [data]="graficoData"
+        [options]="graficoOptions"
+        [style]="{ height: '280px' }">
+      </p-chart>
+
+      <!-- SEZIONE ENTRATE / USCITE -->
+      <div class="totali-box">
+
+        <div class="totale entrate">
+          <label>Entrate</label>
+          <span>{{ totaleEntrate | currency:'EUR' }}</span>
+        </div>
+
+        <div class="totale uscite">
+          <label>Uscite</label>
+          <span>{{ totaleUscite | currency:'EUR' }}</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,71 @@
+<nav class="nav">
+
+  <!-- LEFT -->
+  <div class="nav-left">
+    <a routerLink="/home" class="brand">MareBank</a>
+
+    <a routerLink="/home" class="link">Home</a>
+
+    @if (countCarteUtente < 4) {<a routerLink="/crea-carta" class="link">Richiedi carta</a>}
+      @if (countCarteUtente > 0) {<a routerLink="/gestione-carte" class="link">Gestione carte</a>}
+      @if (countMovimenti > 0) {<a routerLink="/movimenti" class="link">Movimenti</a>}
+      <a routerLink="/info" class="link">Informazioni</a>
+
+      <!-- ADMIN page-->
+      @if (isAdmin) {<a routerLink="/admin-area" class="link">Admin Area</a>}
+  </div>
+
+  <!-- RIGHT (desktop) -->
+  <div class="nav-right">
+
+    @if (isLoggedIn) {
+    <span class="user">{{ username }}</span>
+
+    <button class="logout" (click)="logout()">
+      ⎋
+    </button>
+    } @else {
+    <a routerLink="/login" class="login">Login</a>
+    }
+
+  </div>
+
+  <!-- HAMBURGER (mobile) -->
+  <div class="hamburger" (click)="toggleMenu()" [class.active]="menuAperto">
+
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+</nav>
+
+<!-- MENU MOBILE -->
+<div class="mobile-menu" [class.open]="menuAperto">
+
+  <a routerLink="/home" class="link" (click)="toggleMenu()">Home</a>
+  <a routerLink="/crea-carta" class="link" (click)="toggleMenu()">Richiedi carta</a>
+  <a routerLink="/gestione-carte" class="link" (click)="toggleMenu()">Gestione carte</a>
+  <a routerLink="/movimenti" class="link" (click)="toggleMenu()">Movimenti</a>
+  <a routerLink="/info" class="link" (click)="toggleMenu()">Informazioni</a>
+
+  @if (isAdmin) {
+  <a routerLink="/admin-area" class="link" (click)="toggleMenu()">
+    Admin Area
+  </a>
+  }
+
+  @if (isLoggedIn) {
+  <span class="link user">{{ username }}</span>
+
+  <button class="logout mobile" (click)="logout(); toggleMenu()">
+    Logout
+  </button>
+
+  } @else {
+  <a routerLink="/login" class="link" (click)="toggleMenu()">
+    Login
+  </a>
+  }
+
+</div>

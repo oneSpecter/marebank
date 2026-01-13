@@ -1,0 +1,108 @@
+<div class="shop">
+  <header class="shop-header">
+    <div class="title-block">
+      <span class="logo-dot"></span>
+      <h2 class="title">MareBank Shop</h2>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- SEZIONE PRODOTTI -->
+    <section class="products">
+      <h3 class="section-title">Prodotti in vendita</h3>
+
+      <div class="grid">
+        @for (m of merch; track m.id) {
+        <article class="card" (click)="seleziona(m)" [class.selected]="selected?.id === m.id">
+
+          <div class="img-wrapper">
+            <img [src]="m.img" class="zoom-img" alt="merch" />
+          </div>
+          <h3 class="card-title">{{ m.nome }}</h3>
+          <p class="desc">{{ m.descrizione }}</p>
+          <p class="price">{{ m.prezzo | currency: 'EUR' }}</p>
+        </article>
+        }
+      </div>
+    </section>
+
+    <section class="side-panel">
+      <!-- I TUOI ACQUISTI -->
+      <div class="purchases-card">
+        <div class="purchases-header">
+          <h3 class="section-title">I tuoi acquisti</h3>
+
+          @if (merchComprati.length > 0) {
+          <span class="pill">
+            {{ merchComprati.length }} articoli
+          </span>
+          }
+        </div>
+
+        @if (merchComprati.length === 0) {
+        <p class="empty">Non hai ancora acquistato nessun articolo.</p>
+        } @else {
+        <ul class="acquisti-list">
+          @for (item of merchComprati; track item.id) {
+          <li class="acquisto-row">
+            <div class="acquisto-main">
+              <span class="acquisto-nome">{{ item.nome }}</span>
+              <span class="acquisto-prezzo">
+                {{ item.prezzo | currency: 'EUR' }}
+              </span>
+            </div>
+          </li>
+          }
+        </ul>
+        }
+      </div>
+
+      @if (selected) {
+      <div class="purchase">
+        <div class="purchase-header">
+          <h3>Acquisto</h3>
+          <p class="purchase-tag">MareBank Pay</p>
+        </div>
+
+        <p class="purchase-name">{{ selected.nome }}</p>
+        <p class="price big">
+          {{ selected.prezzo | currency: 'EUR' }}
+        </p>
+
+        <label class="input-label">Seleziona la carta</label>
+        <select class="input" [(ngModel)]="cartaSelezionata">
+          <option [ngValue]="null" disabled>
+            Seleziona la carta
+          </option>
+
+          @for (c of carteUtente; track c.id) {
+          <option [ngValue]="c.id">
+            {{ c.tipologia }} *{{ c.numeroCarta.slice(-4) }} — Saldo:
+            {{ c.saldo | currency: 'EUR' }}
+          </option>
+          }
+        </select>
+        @if (cartaSelezionata) {
+        <button class="btn primary" (click)="acquista()">
+          Paga ora
+        </button>
+
+        @for (item of merchComprati; track item.id) {
+        @if (item.id === selected.id) {
+        <button class="btn secondary" (click)="vendi()">
+          Vendi articolo
+        </button>
+        }
+        }
+        }
+      </div>
+      }
+    </section>
+  </div>
+
+  @if (messaggio) {
+  <div class="toast show">
+    <span>{{ messaggio }}</span>
+  </div>
+  }
+</div>
